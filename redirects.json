@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/about/",
+    "destination": "/about-us/",
+    "permanent": true
+  },
+  {
+    "source": "/home/",
+    "destination": "/",
+    "permanent": true
+  },
+  {
+    "source": "/blogs/",
+    "destination": "/blog/",
+    "permanent": true
+  },
+  {
+    "source": "/service/",
+    "destination": "/services/",
+    "permanent": true
+  },
+  {
+    "source": "/deck-repairs/",
+    "destination": "/deck-repair/",
+    "permanent": true
+  },
+  {
+    "source": "/screened-porch/",
+    "destination": "/screened-porches/",
+    "permanent": true
+  }
+]
