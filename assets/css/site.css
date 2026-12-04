@@ -520,7 +520,8 @@ html,body{overflow-x:clip}
 .est-info .proof{margin-top:6px}
 .estimate .form-card{max-width:none;margin:0;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .estimate .form-card h2,.estimate .form-card .sub{text-align:left}
-.estimate .bg{opacity:.22}
+/* estimate photo sits beside the form on a solid background (no text over photos) */
+.est-photo{margin:0 0 22px}.est-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
 @media (max-width:980px){.est-grid{grid-template-columns:1fr}.est-info{order:2}.est-title{display:none}.est-info .kicker{display:none}}
 /* general polish */
 .btn{border-radius:6px}
@@ -608,6 +609,8 @@ html,body{overflow-x:clip}
 .cat-cap{position:absolute;inset:auto 0 0 0;padding:60px 24px 18px;background:linear-gradient(to top,rgba(20,10,0,.88),rgba(20,10,0,0))}
 .cat-cap .kicker{color:var(--amber);margin:0 0 .25em;display:block}
 .cat-cap h3{color:#fff;margin:0;font-size:1.45rem}
+/* card title on a solid panel below the photo (no text over photos) */
+.cat-cap{position:static;padding:18px 24px 14px;background:var(--ink)}
 .cat-body{padding:20px 24px 22px}
 .cat-body p{margin:0 0 14px}
 .cat ul{margin:0}
@@ -823,3 +826,104 @@ html,body{overflow-x:clip}
 @media (min-width:1081px) and (max-width:1180px){.topbar .tb-tel{border-left:0}.nav>li>a,.nav>li>button{font-size:.86rem;padding:12px 7px}.hdr .cta{padding:.8em 1.1em;font-size:.88rem}}
 @media (min-width:1081px){.mega.areas>div:first-child ul{align-content:start}}
 @media (min-width:1081px){.mega.areas>div:first-child li{margin:0 0 4.25px}}
+/* QA fixes Dec 1: SC towns group in areas menu, 12px minimum tag text */
+.mega.areas h4.mega-sub{margin-top:18px}
+.mega.areas>div:first-child ul.sc{grid-template-rows:auto;grid-auto-flow:row}
+.proj .tag,.feat-body .tag,.cat-guides span,.permit-t td::before,.aglance dt{font-size:.75rem}
+
+/* ===== Motion + brand layer (Dec 4): tape-measure progress, hero slideshow, plank dividers, marquees, deck build ===== */
+/* Tape-measure scroll progress */
+.hdr{position:sticky}
+.tape{position:absolute;left:0;right:0;bottom:-6px;height:6px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(67,33,0,.0) 0 9px,rgba(67,33,0,.0) 9px 10px)}
+.tape i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--amber) repeating-linear-gradient(90deg,transparent 0 11px,rgba(26,15,0,.55) 11px 12px,transparent 12px 23px,rgba(26,15,0,.85) 23px 24px) ;box-shadow:0 1px 0 rgba(26,15,0,.25);will-change:transform}
+/* Reveal */
+.motion .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease var(--rd,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--rd,0ms)}
+.motion .rv.in{opacity:1;transform:none}
+/* Hero entrance + slideshow */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+.motion .hero.home .kicker,.motion .hero.home h1,.motion .hero.home .lead,.motion .hero.home .btns,.motion .hero.home .proof{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero.home h1{animation-delay:.08s}.motion .hero.home .lead{animation-delay:.2s}.motion .hero.home .btns{animation-delay:.32s}.motion .hero.home .proof{animation-delay:.44s}
+.hero .bg .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hero .bg .slide.on{opacity:1}
+.hero .bg .slide img{width:100%;height:100%;object-fit:cover}
+.motion .hero.home .bg .slide.on img{animation:kb 12s ease-out both}
+.hero-dots{display:flex;gap:8px;margin-top:22px}
+/* Kicker line grows in */
+.motion .sec-head .kicker::after{content:'';display:block;height:3px;width:0;background:var(--amber);margin-top:8px;transition:width .9s cubic-bezier(.2,.8,.2,1) .2s}
+.motion .sec-head.in .kicker::after,.motion .sec-head:not(.rv) .kicker::after{width:46px}
+/* Buttons: amber sweep + arrow nudge */
+.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(26,15,0,.55)}
+.btn-primary::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .6s ease}
+.btn-primary:hover::after{left:130%}
+.cat li a i,.tile-body em i,.cat-cta i{transition:transform .25s ease;display:inline-block}
+.cat li a:hover i,.tile:hover .tile-body em i,.cat-cta:hover i{transform:translateX(5px)}
+.tile,.feat-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;will-change:transform}
+.tile:hover,.feat-card:hover{box-shadow:0 24px 40px -22px rgba(26,15,0,.6)}
+.tile::before,.feat-card::before{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;z-index:3;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tile:hover::before,.feat-card:hover::before{transform:scaleX(1)}
+/* Plank divider: deck boards laid one by one */
+.planks{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;height:22px;padding:0;background:var(--ink)}
+.planks i{display:block;background:linear-gradient(180deg,#A86F38,#8C5A2B 60%,#6E4420);transform-origin:0 50%}
+.planks i:nth-child(even){background:linear-gradient(180deg,#B57A40,#9E6733 60%,#7A4C24)}
+.motion .planks i{transform:scaleX(0) translateY(-6px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.25) calc(var(--i)*55ms),opacity .3s ease calc(var(--i)*55ms)}
+.motion .planks.in i{transform:none;opacity:1}
+/* Marquees */
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq{overflow:hidden;position:relative}
+.mq-track{display:flex;width:max-content;animation:mq var(--mq,50s) linear infinite}
+.mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
+.no-motion .mq-track{animation:none}
+.towns{background:var(--amber);color:var(--ink);border-top:4px solid var(--ink)}
+.towns .mq-track{--mq:60s}
+.towns a{display:inline-flex;align-items:center;gap:18px;padding:14px 0 14px 18px;font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.towns a:hover{color:var(--brown);text-decoration:underline}
+.towns svg{width:26px;height:18px;flex:none}
+/* Moving strip of real project photos */
+.photo-belt{background:var(--ink);padding:18px 0;border-top:1px solid rgba(229,168,67,.25);border-bottom:1px solid rgba(229,168,67,.25)}
+.photo-belt .mq-track{--mq:70s;gap:14px;padding-left:14px}
+.photo-belt a{display:block;flex:none;width:300px;height:210px;border-radius:10px;overflow:hidden;background:#2a1a08}
+.photo-belt img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.photo-belt a:hover img{transform:scale(1.07)}
+.photo-belt.rev .mq-track{animation-direction:reverse;--mq:80s}
+@media (max-width:700px){.photo-belt a{width:210px;height:150px}}
+/* Reviews marquee (desktop) / swipe row (mobile) */
+.rev-mq{margin:0 calc(var(--pad)*-1)}
+.rev-mq .mq-track{--mq:95s;gap:20px;padding:6px 10px 6px 20px}
+.rev-mq .quote{width:400px;flex:none;margin:0}
+@media (max-width:760px){.rev-mq{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.rev-mq .mq-track{animation:none}.rev-mq .quote{width:82vw;scroll-snap-align:center}.rev-mq .dup{display:none}}
+/* Spinning experience badge */
+.badge-spin{display:inline-grid;place-items:center;width:132px;height:132px;position:relative;margin:4px 0 18px}
+.badge-spin svg{position:absolute;inset:0;width:100%;height:100%}
+.motion .badge-spin svg.ring{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-spin b{font-family:var(--display);font-weight:900;font-size:2.1rem;line-height:1;color:var(--ink);background:var(--amber);border-radius:50%;width:76px;height:76px;display:grid;place-items:center;position:relative}
+.owner-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.owner-head h2{margin:0}
+/* Watch us build it */
+.db-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:900px){.db-wrap{grid-template-columns:1fr}}
+.db-stage{position:relative;background:radial-gradient(120% 90% at 50% 40%,#FBF7EC 0%,#F1E5C8 100%);border-radius:16px;padding:10px;border:1px solid var(--line)}
+.db-svg{width:100%;height:auto;display:block}
+.db-js .db-L{opacity:0;transform:translateY(-34px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.9,.3,1.25)}
+.db-js .db-L.in{opacity:1;transform:none}
+.db-js .db-boards{opacity:1!important;transform:none!important}
+.db-js .db-boards .db-b{opacity:0;transform:translate(-18px,-26px);transition:opacity .3s ease calc(var(--i)*45ms),transform .5s cubic-bezier(.2,.9,.3,1.3) calc(var(--i)*45ms)}
+.db-js .db-boards.in .db-b{opacity:1;transform:none}
+.db-js .db-rail.in{transition-delay:1.3s,1.3s}
+.motion .rv.badge-spin{transform:scale(.6) rotate(-40deg)}.motion .rv.badge-spin.in{transform:none}
+.db-note{position:absolute;left:16px;bottom:12px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.75);padding:3px 8px;border-radius:6px}
+.db-replay{position:absolute;right:14px;bottom:10px;font:700 .8rem/1 var(--body);text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;opacity:0;transition:opacity .4s}
+.db-wrap.built .db-replay{opacity:1}
+.db-replay:hover{background:var(--brown)}
+.db-js .std-list li{cursor:pointer;transition:background .3s,transform .3s,opacity .3s;border-radius:10px}
+.db-js .std-list li:not(.on):not(.done){opacity:.55}
+.db-js .std-list li.on{background:#fff;box-shadow:0 10px 24px -16px rgba(26,15,0,.5);transform:translateX(6px)}
+.db-js .std-list li:hover{opacity:1}
+.db-js .std-list li:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* Stats band pop */
+.stats-band b{display:inline-block}
+.motion .stats-band > .wrap > div.in b{animation:pop .6s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.mq-track,.badge-spin svg.ring,.hero .bg .slide.on img{animation:none!important}.tape i{transition:none}}
