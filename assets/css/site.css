@@ -802,8 +802,6 @@ html,body{overflow-x:clip}
   .hdr .cta{min-height:50px;padding:.8em 1.35em;border-radius:2px;box-shadow:none;font-size:.95rem}
   .hdr .cta:hover{background:var(--amber-d);transform:none}
   .hdr.scrolled{box-shadow:0 8px 24px -14px rgba(26,15,0,.35)}
-  .hdr.scrolled .wrap{min-height:80px}
-  .hdr.scrolled .logo img{width:100px}
   .hdr .wrap{position:relative}
   .nav>li:has(>.mega){position:relative}
   .nav .mega{top:calc(100% + 8px);left:50%;transform:translateX(-50%);border-top:3px solid var(--amber);border-radius:0 0 6px 6px;padding:24px 28px 18px;gap:28px;box-shadow:0 20px 40px -16px rgba(26,15,0,.3),0 0 0 1px rgba(26,15,0,.05)}
@@ -837,11 +835,13 @@ html,body{overflow-x:clip}
 .tape{position:absolute;left:0;right:0;bottom:-6px;height:6px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(67,33,0,.0) 0 9px,rgba(67,33,0,.0) 9px 10px)}
 .tape i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--amber) repeating-linear-gradient(90deg,transparent 0 11px,rgba(26,15,0,.55) 11px 12px,transparent 12px 23px,rgba(26,15,0,.85) 23px 24px) ;box-shadow:0 1px 0 rgba(26,15,0,.25);will-change:transform}
 /* Reveal */
-.motion .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease var(--rd,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--rd,0ms)}
+.motion .rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .55s ease-out,transform .65s cubic-bezier(.22,.8,.3,1)}
 .motion .rv.in{opacity:1;transform:none}
+.motion .rv.in.rv-done{transition:none}
 /* Hero entrance + slideshow */
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+@keyframes kb{from{transform:scale3d(1.02,1.02,1)}to{transform:scale3d(1.1,1.1,1) translate3d(-1%,-.6%,0)}}
+.hero .bg .slide{will-change:opacity}.hero .bg .slide.on img{will-change:transform}
 .motion .hero.home .kicker,.motion .hero.home h1,.motion .hero.home .lead,.motion .hero.home .btns,.motion .hero.home .proof{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
 .motion .hero.home h1{animation-delay:.08s}.motion .hero.home .lead{animation-delay:.2s}.motion .hero.home .btns{animation-delay:.32s}.motion .hero.home .proof{animation-delay:.44s}
 .hero .bg .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
@@ -850,8 +850,8 @@ html,body{overflow-x:clip}
 .motion .hero.home .bg .slide.on img{animation:kb 12s ease-out both}
 .hero-dots{display:flex;gap:8px;margin-top:22px}
 /* Kicker line grows in */
-.motion .sec-head .kicker::after{content:'';display:block;height:3px;width:0;background:var(--amber);margin-top:8px;transition:width .9s cubic-bezier(.2,.8,.2,1) .2s}
-.motion .sec-head.in .kicker::after,.motion .sec-head:not(.rv) .kicker::after{width:46px}
+.motion .sec-head .kicker::after{content:'';display:block;height:3px;width:46px;background:var(--amber);margin-top:8px;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+.motion .in .sec-head .kicker::after,.motion .sec-head.in .kicker::after,.motion .sec:not(:has(.rv)) .sec-head .kicker::after{transform:none}
 /* Buttons: amber sweep + arrow nudge */
 .btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(26,15,0,.55)}
@@ -859,7 +859,8 @@ html,body{overflow-x:clip}
 .btn-primary:hover::after{left:130%}
 .cat li a i,.tile-body em i,.cat-cta i{transition:transform .25s ease;display:inline-block}
 .cat li a:hover i,.tile:hover .tile-body em i,.cat-cta:hover i{transform:translateX(5px)}
-.tile,.feat-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;will-change:transform}
+.tile,.feat-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.tile.tilting,.feat-card.tilting{transition:box-shadow .35s ease;will-change:transform}
 .tile:hover,.feat-card:hover{box-shadow:0 24px 40px -22px rgba(26,15,0,.6)}
 .tile::before,.feat-card::before{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;z-index:3;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .tile:hover::before,.feat-card:hover::before{transform:scaleX(1)}
@@ -870,8 +871,10 @@ html,body{overflow-x:clip}
 .motion .planks i{transform:scaleX(0) translateY(-6px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.25) calc(var(--i)*55ms),opacity .3s ease calc(var(--i)*55ms)}
 .motion .planks.in i{transform:none;opacity:1}
 /* Marquees */
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq{overflow:hidden;position:relative}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.mq{overflow:hidden;position:relative;contain:paint}
+.mq-track{will-change:transform;backface-visibility:hidden}
+.mq.off .mq-track,.hero.home.off .bg .slide img{animation-play-state:paused!important}
 .mq-track{display:flex;width:max-content;animation:mq var(--mq,50s) linear infinite}
 .mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}
 .no-motion .mq-track{animation:none}
@@ -905,25 +908,34 @@ html,body{overflow-x:clip}
 .db-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media (max-width:900px){.db-wrap{grid-template-columns:1fr}}
 .db-stage{position:relative;background:radial-gradient(120% 90% at 50% 40%,#FBF7EC 0%,#F1E5C8 100%);border-radius:16px;padding:10px;border:1px solid var(--line)}
-.db-svg{width:100%;height:auto;display:block}
-.db-js .db-L{opacity:0;transform:translateY(-34px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.9,.3,1.25)}
+.db-svg{position:relative;width:100%}
+.db-svg svg{display:block;width:100%;height:auto}
+.db-svg svg.db-L{position:absolute;inset:0;height:100%}
+.db-js .db-L{opacity:0;transform:translate3d(0,-28px,0);transition:opacity .4s ease,transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .db-js .db-L.in{opacity:1;transform:none}
-.db-js .db-boards{opacity:1!important;transform:none!important}
-.db-js .db-boards .db-b{opacity:0;transform:translate(-18px,-26px);transition:opacity .3s ease calc(var(--i)*45ms),transform .5s cubic-bezier(.2,.9,.3,1.3) calc(var(--i)*45ms)}
-.db-js .db-boards.in .db-b{opacity:1;transform:none}
-.db-js .db-rail.in{transition-delay:1.3s,1.3s}
-.motion .rv.badge-spin{transform:scale(.6) rotate(-40deg)}.motion .rv.badge-spin.in{transform:none}
+.db-js .db-bc{transform:translate3d(-14px,-22px,0);transition-delay:calc(var(--i)*.16s)}
+.db-js .db-rail.in{transition-delay:.95s}
+
 .db-note{position:absolute;left:16px;bottom:12px;font-size:.78rem;color:var(--muted);background:rgba(255,255,255,.75);padding:3px 8px;border-radius:6px}
 .db-replay{position:absolute;right:14px;bottom:10px;font:700 .8rem/1 var(--body);text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;opacity:0;transition:opacity .4s}
 .db-wrap.built .db-replay{opacity:1}
 .db-replay:hover{background:var(--brown)}
-.db-js .std-list li{cursor:pointer;transition:background .3s,transform .3s,opacity .3s;border-radius:10px}
+.db-js .std-list li{cursor:pointer;transition:background-color .3s,transform .3s,opacity .3s;border-radius:10px}
 .db-js .std-list li:not(.on):not(.done){opacity:.55}
-.db-js .std-list li.on{background:#fff;box-shadow:0 10px 24px -16px rgba(26,15,0,.5);transform:translateX(6px)}
+.db-js .std-list li.on{background:#fff;transform:translateX(6px)}
 .db-js .std-list li:hover{opacity:1}
 .db-js .std-list li:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 /* Stats band pop */
-.stats-band b{display:inline-block}
+.stats-band b,.t-stat strong{font-variant-numeric:tabular-nums}
 .motion .stats-band > .wrap > div.in b{animation:pop .6s cubic-bezier(.2,.9,.3,1.4) both}
 @keyframes pop{0%{transform:scale(.7)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.mq-track,.badge-spin svg.ring,.hero .bg .slide.on img{animation:none!important}.tape i{transition:none}}
+
+/* Header keeps one height while scrolling, so content never jumps mid-scroll */
+
+/* Tape progress driven by the scroll position itself (runs on the compositor, perfectly in step with scrolling) */
+@supports (animation-timeline: scroll()){
+  @keyframes tapefill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .tape i{animation:tapefill linear both;animation-timeline:scroll(root block)}
+}
+@media (prefers-reduced-motion:reduce){@supports (animation-timeline: scroll()){.tape i{animation:tapefill linear both;animation-timeline:scroll(root block)}}}
